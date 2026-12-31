@@ -216,6 +216,13 @@ footer {
     placeholder="Any special requests?"></textarea>
 
     <p id="total">Total: ₦3,500</p>
+    <label>Payment Method</label>
+
+<select name="payment_method" required>
+    <option value="">Choose payment method</option>
+    <option value="Cash on Delivery">Pay on Delivery</option>
+    <option value="Paystack">Pay Online (Paystack)</option>
+</select>
 
     <input type="hidden" name="total" id="totalInput" value="3500">
 
