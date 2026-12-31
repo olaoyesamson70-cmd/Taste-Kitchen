@@ -1,1 +1,244 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Order Food | Taste Kitchen</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #FFF5E6;
+    color: #333;
+}
+
+header {
+    background: #8B4513;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+nav {
+    background: #D2691E;
+    text-align: center;
+    padding: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 8px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+h2 {
+    text-align: center;
+    color: #8B4513;
+}
+
+.food-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    padding: 15px;
+}
+
+.food-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: center;
+    box-shadow: 0 3px 10px #0002;
+    padding-bottom: 15px;
+}
+
+.food-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+
+.price {
+    color: #D2691E;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+form {
+    background: white;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 500px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px #0002;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+button {
+    width: 100%;
+    background: #D2691E;
+    color: white;
+    border: none;
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 8px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+#total {
+    color: #8B4513;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+footer {
+    background: #8B4513;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🍽️ Taste Kitchen</h1>
+    <p>Delicious Food, Freshly Prepared</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="order.html">Order</a>
+</nav>
+
+<h2>Our Food Menu</h2>
+
+<div class="food-container">
+
+    <div class="food-card">
+        <img src="https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=500" alt="Jollof Rice">
+        <h3>Jollof Rice</h3>
+        <p class="price">₦3,500</p>
+    </div>
+
+    <div class="food-card">
+        <img src="https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=500" alt="Chicken">
+        <h3>Grilled Chicken</h3>
+        <p class="price">₦4,000</p>
+    </div>
+
+    <div class="food-card">
+        <img src="https://images.unsplash.com/photo-1563379091339-03246963d96c?w=500" alt="Pasta">
+        <h3>Spaghetti</h3>
+        <p class="price">₦3,000</p>
+    </div>
+
+    <div class="food-card">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500" alt="Burger">
+        <h3>Burger</h3>
+        <p class="price">₦2,500</p>
+    </div>
+
+    <div class="food-card">
+        <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=500" alt="Pizza">
+        <h3>Pizza</h3>
+        <p class="price">₦6,000</p>
+    </div>
+
+    <div class="food-card">
+        <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=500" alt="Noodles">
+        <h3>Noodles</h3>
+        <p class="price">₦2,000</p>
+    </div>
+
+</div>
+
+<h2>Place Your Order</h2>
+
+<form action="https://formspree.io/f/xgayqkdp" method="POST">
+
+    <input type="hidden" name="_subject" value="New Taste Kitchen Order">
+
+    <label>Full Name</label>
+    <input type="text" name="name" placeholder="Enter your name" required>
+
+    <label>Phone Number</label>
+    <input type="tel" name="phone" placeholder="Enter your phone number" required>
+
+    <label>Select Food</label>
+    <select name="food" id="food" onchange="calculate()" required>
+        <option value="3500">Jollof Rice - ₦3,500</option>
+        <option value="4000">Grilled Chicken - ₦4,000</option>
+        <option value="3000">Spaghetti - ₦3,000</option>
+        <option value="2500">Burger - ₦2,500</option>
+        <option value="6000">Pizza - ₦6,000</option>
+        <option value="2000">Noodles - ₦2,000</option>
+    </select>
+
+    <label>Quantity</label>
+    <input type="number" name="quantity" id="quantity"
+    value="1" min="1" max="100" oninput="calculate()" required>
+
+    <label>Delivery Address</label>
+    <textarea name="address" rows="3"
+    placeholder="Enter your delivery address" required></textarea>
+
+    <label>Additional Instructions</label>
+    <textarea name="instructions" rows="3"
+    placeholder="Any special requests?"></textarea>
+
+    <p id="total">Total: ₦3,500</p>
+
+    <input type="hidden" name="total" id="totalInput" value="3500">
+
+    <button type="submit">Place Order</button>
+
+</form>
+
+<footer>
+    <p>© 2026 Taste Kitchen. All Rights Reserved.</p>
+</footer>
+
+<script>
+function calculate() {
+    const price = Number(document.getElementById("food").value);
+    const quantity = Number(document.getElementById("quantity").value);
+    const total = price * quantity;
+
+    document.getElementById("total").textContent =
+        "Total: ₦" + total.toLocaleString("en-NG");
+
+    document.getElementById("totalInput").value = total;
+}
+</script>
+
+</body>
+</html>
